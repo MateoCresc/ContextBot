@@ -1,0 +1,204 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "type": "Repository",
+      "description": "LinkedIn Searcher solution",
+      "source_file": "data\\docs\\readmes\\linkedin_searcher.md",
+      "id": "linkedin-searcher"
+    },
+    {
+      "type": "Technology",
+      "id": "Python"
+    },
+    {
+      "type": "Service",
+      "id": "Azure Function"
+    },
+    {
+      "type": "Dependency",
+      "id": "coverage"
+    },
+    {
+      "type": "Dependency",
+      "id": "pytest"
+    },
+    {
+      "type": "Dependency",
+      "id": "unittest"
+    },
+    {
+      "type": "Repository",
+      "description": "",
+      "source_file": "data\\docs\\readmes\\recruiting_metrics_api.md",
+      "id": "recruiting_metrics_api"
+    },
+    {
+      "type": "Repository",
+      "description": "Azure function to retrieve data from SharePoint lists",
+      "source_file": "data\\docs\\readmes\\recruiting_metrics_functions.md",
+      "id": "CraftLabs"
+    },
+    {
+      "type": "Technology",
+      "id": "Dynaconf"
+    },
+    {
+      "type": "Technology",
+      "id": "Azure Functions"
+    },
+    {
+      "type": "Service",
+      "id": "SharePoint API"
+    },
+    {
+      "type": "Service",
+      "id": "Azure Storage"
+    },
+    {
+      "type": "Repository",
+      "description": "",
+      "source_file": "data\\docs\\readmes\\recruiting_metrics_ui.md",
+      "id": "recruiting_metrics_ui"
+    },
+    {
+      "type": "Repository",
+      "description": "A tool that helps follow the SOD and EOD posting good practices",
+      "source_file": "data\\docs\\readmes\\sodalert.md",
+      "id": "SoDAlert"
+    },
+    {
+      "type": "Technology",
+      "id": ".Net 6.0"
+    },
+    {
+      "type": "Technology",
+      "id": "SQL Server"
+    },
+    {
+      "type": "Technology",
+      "id": "Entity Framework Core"
+    },
+    {
+      "type": "Service",
+      "id": "Authentication"
+    },
+    {
+      "type": "Service",
+      "id": "Database"
+    },
+    {
+      "type": "Dependency",
+      "id": "Entity Framework Tools"
+    }
+  ],
+  "links": [
+    {
+      "type": "USES_TECH",
+      "source": "linkedin-searcher",
+      "target": "Python"
+    },
+    {
+      "type": "PROVIDES",
+      "source": "linkedin-searcher",
+      "target": "Azure Function"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "source": "linkedin-searcher",
+      "target": "coverage"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "source": "linkedin-searcher",
+      "target": "pytest"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "source": "linkedin-searcher",
+      "target": "unittest"
+    },
+    {
+      "type": "BUILT_WITH",
+      "source": "Azure Function",
+      "target": "Python"
+    },
+    {
+      "type": "USES_SERVICE",
+      "source": "Azure Function",
+      "target": "Azure Storage"
+    },
+    {
+      "type": "USES_API",
+      "source": "Azure Function",
+      "target": "SharePoint API"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "CraftLabs",
+      "target": "Python"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "CraftLabs",
+      "target": "Dynaconf"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "CraftLabs",
+      "target": "Azure Functions"
+    },
+    {
+      "type": "PROVIDES",
+      "source": "CraftLabs",
+      "target": "SharePoint API"
+    },
+    {
+      "type": "PROVIDES",
+      "source": "CraftLabs",
+      "target": "Azure Function"
+    },
+    {
+      "type": "PROVIDES",
+      "source": "CraftLabs",
+      "target": "Azure Storage"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "SoDAlert",
+      "target": ".Net 6.0"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "SoDAlert",
+      "target": "Azure Functions"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "SoDAlert",
+      "target": "SQL Server"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "SoDAlert",
+      "target": "Entity Framework Core"
+    },
+    {
+      "type": "PROVIDES",
+      "source": "SoDAlert",
+      "target": "Authentication"
+    },
+    {
+      "type": "PROVIDES",
+      "source": "SoDAlert",
+      "target": "Database"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "source": "SoDAlert",
+      "target": "Entity Framework Tools"
+    }
+  ]
+}

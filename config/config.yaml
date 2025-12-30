@@ -1,0 +1,29 @@
+app:
+  name: "ContextBot"
+  version: "0.1.0"
+  description: "A chatbot that helps onboarding code projects using readme.md files"
+
+data:
+  docs_path: "./data/docs/readmes"
+  supported_extensions:
+    - ".md"
+    - ".txt"
+
+vectorstore:
+  type: "chromadb"
+  persist_directory: "./chroma_db"
+  collection_name: "project_docs"
+
+embeddings:
+  model: "all-MiniLM-L6-v2"
+  chunk_size: 1000
+  chunk_overlap: 200
+
+llm:
+  model: "llama-3.3-70b-versatile"
+  temperature: 0.7
+  max_tokens: 2048
+
+retrieval:
+  k: 5  # Number of documents to retrieve (increased for better context)
+  search_type: "mmr"  # Maximum Marginal Relevance for diversity

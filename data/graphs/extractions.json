@@ -1,0 +1,161 @@
+[
+  {
+    "repository": "linkedin-searcher",
+    "description": "LinkedIn Searcher solution",
+    "technologies": [
+      "Python"
+    ],
+    "services": [
+      "Azure Function"
+    ],
+    "dependencies": [
+      "coverage",
+      "pytest",
+      "unittest"
+    ],
+    "relationships": [
+      {
+        "source": "linkedin-searcher",
+        "target": "Python",
+        "type": "USES_TECH"
+      },
+      {
+        "source": "linkedin-searcher",
+        "target": "pytest",
+        "type": "DEPENDS_ON"
+      },
+      {
+        "source": "linkedin-searcher",
+        "target": "Azure Function",
+        "type": "PROVIDES"
+      },
+      {
+        "source": "Azure Function",
+        "target": "Python",
+        "type": "BUILT_WITH"
+      }
+    ],
+    "source_file": "data\\docs\\readmes\\linkedin_searcher.md",
+    "source_name": "linkedin_searcher"
+  },
+  {
+    "repository": "recruiting_metrics_api",
+    "description": "",
+    "technologies": [],
+    "services": [],
+    "dependencies": [],
+    "relationships": [],
+    "extraction_failed": true,
+    "source_file": "data\\docs\\readmes\\recruiting_metrics_api.md",
+    "source_name": "recruiting_metrics_api"
+  },
+  {
+    "repository": "CraftLabs",
+    "description": "Azure function to retrieve data from SharePoint lists",
+    "technologies": [
+      "Python",
+      "Dynaconf",
+      "Azure Functions"
+    ],
+    "services": [
+      "SharePoint API",
+      "Azure Function",
+      "Azure Storage"
+    ],
+    "dependencies": [
+      "Dynaconf",
+      "Azure Functions"
+    ],
+    "relationships": [
+      {
+        "source": "CraftLabs",
+        "target": "Python",
+        "type": "USES_TECH"
+      },
+      {
+        "source": "CraftLabs",
+        "target": "Dynaconf",
+        "type": "DEPENDS_ON"
+      },
+      {
+        "source": "CraftLabs",
+        "target": "Azure Function",
+        "type": "PROVIDES"
+      },
+      {
+        "source": "Azure Function",
+        "target": "Azure Storage",
+        "type": "USES_SERVICE"
+      },
+      {
+        "source": "Azure Function",
+        "target": "SharePoint API",
+        "type": "USES_API"
+      }
+    ],
+    "source_file": "data\\docs\\readmes\\recruiting_metrics_functions.md",
+    "source_name": "recruiting_metrics_functions"
+  },
+  {
+    "repository": "recruiting_metrics_ui",
+    "description": "",
+    "technologies": [],
+    "services": [],
+    "dependencies": [],
+    "relationships": [],
+    "extraction_failed": true,
+    "source_file": "data\\docs\\readmes\\recruiting_metrics_ui.md",
+    "source_name": "recruiting_metrics_ui"
+  },
+  {
+    "repository": "SoDAlert",
+    "description": "A tool that helps follow the SOD and EOD posting good practices",
+    "technologies": [
+      ".Net 6.0",
+      "Azure Functions",
+      "SQL Server",
+      "Entity Framework Core"
+    ],
+    "services": [
+      "Authentication",
+      "Database"
+    ],
+    "dependencies": [
+      "Entity Framework Tools"
+    ],
+    "relationships": [
+      {
+        "source": "SoDAlert",
+        "target": ".Net 6.0",
+        "type": "USES_TECH"
+      },
+      {
+        "source": "SoDAlert",
+        "target": "Azure Functions",
+        "type": "USES_TECH"
+      },
+      {
+        "source": "SoDAlert",
+        "target": "SQL Server",
+        "type": "USES_TECH"
+      },
+      {
+        "source": "SoDAlert",
+        "target": "Entity Framework Core",
+        "type": "DEPENDS_ON"
+      },
+      {
+        "source": "SoDAlert",
+        "target": "Database",
+        "type": "PROVIDES"
+      },
+      {
+        "source": "SoDAlert",
+        "target": "Authentication",
+        "type": "PROVIDES"
+      }
+    ],
+    "source_file": "data\\docs\\readmes\\sodalert.md",
+    "source_name": "sodalert"
+  }
+]
