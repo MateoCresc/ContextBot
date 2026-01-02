@@ -29,6 +29,11 @@ env/
 # IDE
 .vscode/
 .idea/
+
+# Generated Documentation
+data/generated/
+*.generated.md
+.idea/
 *.swp
 *.swo
 *~

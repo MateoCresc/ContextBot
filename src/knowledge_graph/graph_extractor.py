@@ -90,8 +90,18 @@ JSON:"""
                 extracted_data = json.loads(response_text)
             except json.JSONDecodeError as e:
                 logger.error(f"Failed to parse JSON from LLM response: {e}")
-                logger.debug(f"Response was: {response_text[:500]}")
-                return self._create_empty_extraction(filename)
+                logger.error(f"Response was: {response_text[:1000]}")
+                
+                # Try to extract JSON from response even if malformed
+                json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
+                if json_match:
+                    try:
+                        extracted_data = json.loads(json_match.group(0))
+                        logger.info("Successfully extracted JSON from malformed response")
+                    except:
+                        return self._create_empty_extraction(filename)
+                else:
+                    return self._create_empty_extraction(filename)
             
             # Validate and clean data
             extracted_data = self._validate_extraction(extracted_data, filename)

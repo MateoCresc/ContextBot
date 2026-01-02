@@ -20,6 +20,54 @@ class KnowledgeGraphQuery:
         self.graph = graph
         logger.info(f"KnowledgeGraphQuery initialized with {graph.number_of_nodes()} nodes")
     
+    def _find_repository_node(self, query: str) -> Optional[str]:
+        """Find repository node by name, source file, or fuzzy matching.
+        
+        Args:
+            query: Query string (repository name, filename, etc)
+            
+        Returns:
+            Node ID if found, None otherwise
+        """
+        query_lower = query.lower().replace('-', '_').replace(' ', '_')
+        
+        # Collect candidates
+        candidates = []
+        
+        # Try normalized match and source_file search
+        for node_id in self.graph.nodes():
+            node_data = self.graph.nodes[node_id]
+            if node_data.get('type') == 'Repository':
+                score = 0
+                
+                # Prefer nodes with outgoing edges (actual data) - HIGH PRIORITY
+                num_edges = self.graph.out_degree(node_id)
+                if num_edges > 0:
+                    score += num_edges * 20  # Give high weight to nodes with data
+                
+                # Check node ID
+                if node_id and node_id.lower().replace('-', '_') == query_lower:
+                    score += 100
+                
+                # Check source_file
+                source_file = node_data.get('source_file', '')
+                if source_file and query_lower in source_file.lower().replace('-', '_'):
+                    score += 50
+                
+                # Check if query contains node ID
+                if node_id and query_lower in node_id.lower():
+                    score += 25
+                
+                if score > 0:
+                    candidates.append((node_id, score))
+        
+        # Return the best match
+        if candidates:
+            candidates.sort(key=lambda x: x[1], reverse=True)
+            return candidates[0][0]
+        
+        return None
+    
     def get_node_info(self, node_id: str) -> Optional[Dict[str, Any]]:
         """Get information about a specific node.
         
@@ -42,13 +90,15 @@ class KnowledgeGraphQuery:
         Returns:
             List of technology names
         """
-        if not self.graph.has_node(repo_name):
+        # Try to find the repository node
+        node_id = self._find_repository_node(repo_name)
+        if node_id is None:
             return []
         
         technologies = []
-        for neighbor in self.graph.successors(repo_name):
+        for neighbor in self.graph.successors(node_id):
             node_data = self.graph.nodes[neighbor]
-            edge_data = self.graph.edges[repo_name, neighbor]
+            edge_data = self.graph.edges[node_id, neighbor]
             
             if (node_data.get('type') == 'Technology' or 
                 edge_data.get('type') == 'USES_TECH'):
@@ -65,13 +115,15 @@ class KnowledgeGraphQuery:
         Returns:
             List of dependency names
         """
-        if not self.graph.has_node(repo_name):
+        # Try to find the repository node
+        node_id = self._find_repository_node(repo_name)
+        if node_id is None:
             return []
         
         dependencies = []
-        for neighbor in self.graph.successors(repo_name):
+        for neighbor in self.graph.successors(node_id):
             node_data = self.graph.nodes[neighbor]
-            edge_data = self.graph.edges[repo_name, neighbor]
+            edge_data = self.graph.edges[node_id, neighbor]
             
             if (node_data.get('type') == 'Dependency' or 
                 edge_data.get('type') == 'DEPENDS_ON'):
@@ -88,13 +140,15 @@ class KnowledgeGraphQuery:
         Returns:
             List of service names
         """
-        if not self.graph.has_node(repo_name):
+        # Try to find the repository node
+        node_id = self._find_repository_node(repo_name)
+        if node_id is None:
             return []
         
         services = []
-        for neighbor in self.graph.successors(repo_name):
+        for neighbor in self.graph.successors(node_id):
             node_data = self.graph.nodes[neighbor]
-            edge_data = self.graph.edges[repo_name, neighbor]
+            edge_data = self.graph.edges[node_id, neighbor]
             
             if (node_data.get('type') == 'Service' or 
                 edge_data.get('type') == 'PROVIDES'):

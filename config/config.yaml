@@ -27,3 +27,13 @@ llm:
 retrieval:
   k: 5  # Number of documents to retrieve (increased for better context)
   search_type: "mmr"  # Maximum Marginal Relevance for diversity
+
+mcp_server:
+  enabled: true
+  name: "documentation-generator"
+  version: "1.0.0"
+  tools:
+    - generate_readme
+    - extract_documentation_entities
+    - query_documentation
+    - add_document_to_knowledge_base

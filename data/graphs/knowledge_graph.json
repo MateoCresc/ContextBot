@@ -92,6 +92,44 @@
     {
       "type": "Dependency",
       "id": "Entity Framework Tools"
+    },
+    {
+      "type": "Repository",
+      "description": "",
+      "source_file": "data\\docs\\readmes\\recruiting_metrics_ui.md",
+      "id": ""
+    },
+    {
+      "type": "Technology",
+      "id": "Angular"
+    },
+    {
+      "type": "Technology",
+      "id": "TypeScript"
+    },
+    {
+      "type": "Technology",
+      "id": "Node.js"
+    },
+    {
+      "type": "Service",
+      "id": "Angular dev server"
+    },
+    {
+      "type": "Dependency",
+      "id": "npm"
+    },
+    {
+      "type": "Dependency",
+      "id": "Angular CLI"
+    },
+    {
+      "type": "Dependency",
+      "id": "Karma"
+    },
+    {
+      "type": "Unknown",
+      "id": "repository"
     }
   ],
   "links": [
@@ -199,6 +237,71 @@
       "type": "DEPENDS_ON",
       "source": "SoDAlert",
       "target": "Entity Framework Tools"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "",
+      "target": "Angular"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "",
+      "target": "TypeScript"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "",
+      "target": "Node.js"
+    },
+    {
+      "type": "PROVIDES",
+      "source": "",
+      "target": "Angular dev server"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "source": "",
+      "target": "npm"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "source": "",
+      "target": "Angular CLI"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "source": "",
+      "target": "Karma"
+    },
+    {
+      "type": "BUILT_WITH",
+      "source": "Angular dev server",
+      "target": "Angular"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "repository",
+      "target": "Node.js"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "repository",
+      "target": "Angular"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "source": "repository",
+      "target": "npm"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "source": "repository",
+      "target": "Angular CLI"
+    },
+    {
+      "type": "USES_TECH",
+      "source": "repository",
+      "target": "Karma"
     }
   ]
 }
