@@ -1,41 +1,57 @@
 # ContextBot - Project Onboarding Assistant
 
-A chatbot that helps with onboarding code projects using README.md files as references. Built with LangChain, ChromaDB, and Google Gemini AI.
+An intelligent chatbot assistant that helps with code project onboarding using documentation as a knowledge base. Built with LangChain, ChromaDB, and LLMs (Groq/Google Gemini).
 
-## Project Structure
+## Overview
 
+ContextBot is a RAG (Retrieval-Augmented Generation) system enhanced with knowledge graph capabilities that processes project documentation and provides intelligent answers about your codebase. It includes an MCP (Model Context Protocol) server for generating new documentation based on existing knowledge.
+
+## Requirements
+
+### System Requirements
+- Python 3.8+
+- Windows/Linux/macOS
+- At least 2GB RAM
+- Internet connection for API calls
+
+### API Keys
+- **GROQ_API_KEY**: Required for the main chatbot (get from https://console.groq.com)
+- **GEMINI_API_KEY**: Optional, if using Google Gemini models (get from https://aistudio.google.com/apikey)
+
+### Python Dependencies
 ```
-agent/
-├── .venv/                  # Python virtual environment
-├── config/                 # Configuration files
-│   └── config.yaml        # Main configuration
-├── data/                   # Document storage
-│   └── docs/
-│       └── readmes/       # Project README files
-├── logs/                   # Application logs
-├── src/                    # Source code
-│   ├── __init__.py
-│   ├── document_loader.py # Document processing
-│   ├── vectorstore.py     # Vector store management
-│   ├── query_engine.py    # Query processing
-│   └── utils/             # Utility functions
-│       ├── __init__.py
-│       ├── config_loader.py
-│       └── logger.py
-├── tests/                  # Test files
-├── main.py                 # Main application entry point
-├── requirements.txt        # Python dependencies
-├── .env.example           # Environment variables template
-└── .gitignore             # Git ignore rules
+langchain==0.3.15
+langchain-groq==0.2.1
+langchain-community==0.3.15
+chromadb==0.5.23
+sentence-transformers==3.3.1
+pypdf==3.17.4
+python-dotenv==1.0.0
+pyyaml==6.0.1
+pydantic==2.10.5
+mcp>=1.0.0
 ```
 
-## Features
+## Features & Functions
 
-- **Document Processing**: Automatically loads and chunks README files from the data directory
-- **Vector Storage**: Uses ChromaDB for efficient similarity search
-- **Conversational AI**: Powered by OpenAI GPT models with conversation memory
-- **Source Attribution**: Shows which documents were used to answer questions
-- **Persistent Storage**: Vector embeddings are saved for quick startup
+### Core Capabilities
+- **🤖 Interactive Chatbot**: Query your documentation through a conversational interface
+- **📄 Document Processing**: Automatically loads, chunks, and processes markdown files
+- **🔍 Vector Search**: Uses ChromaDB with sentence transformers for semantic search
+- **🧠 Knowledge Graph**: Extracts entities and relationships for enhanced querying
+- **💬 Conversation Memory**: Maintains context across multiple questions
+- **📚 Source Attribution**: Shows which documents were used to generate answers
+- **💾 Persistent Storage**: Saves vector embeddings for quick startup
+
+### MCP Server (Documentation Generator)
+The integrated MCP server provides tools for:
+- **Query Chatbot**: Ask questions through MCP protocol
+- **Generate Documentation**: Create .md files from user-provided context
+- **Generate from Existing**: Synthesize new docs based on existing documentation
+- **List Documents**: View all available documents in the knowledge base
+- **Reset Conversation**: Clear conversation history
+
+Supports multiple documentation styles: technical, tutorial, reference, and overview.
 
 ## Setup Instructions
 
