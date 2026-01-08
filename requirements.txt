@@ -12,3 +12,6 @@ pyyaml==6.0.1
 
 # Utilities
 pydantic==2.10.5
+
+# MCP Server
+mcp>=1.0.0
